@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Películas - CineMax</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎬 CineMax</h1>
+            <p>Tu centro de gestión de películas favoritas</p>
+        </header>
+
+        <!-- Form Section -->
+        <section class="form-section">
+            <div class="form-container">
+                <h2>Agregar Nueva Película</h2>
+                <form id="peliculaForm">
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="titulo" 
+                            placeholder="Título de la película" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input 
+                                type="text" 
+                                id="director" 
+                                placeholder="Director" 
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <input 
+                                type="number" 
+                                id="anio" 
+                                placeholder="Año" 
+                                min="1800" 
+                                max="2100" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <select id="genero" required>
+                                <option value="">-- Selecciona Género --</option>
+                                <option value="Acción">Acción</option>
+                                <option value="Comedia">Comedia</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Terror">Terror</option>
+                                <option value="Ciencia Ficción">Ciencia Ficción</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Aventura">Aventura</option>
+                                <option value="Suspenso">Suspenso</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input 
+                                type="number" 
+                                id="calificacion" 
+                                placeholder="Calificación (1-10)" 
+                                min="1" 
+                                max="10" 
+                                step="0.1"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea 
+                            id="sinopsis" 
+                            placeholder="Sinopsis (opcional)" 
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Agregar Película</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="buscador" 
+                    placeholder="🔍 Buscar película por título..." 
+                    class="search-input"
+                >
+            </div>
+
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="filtroGenero">Filtrar por Género:</label>
+                    <select id="filtroGenero">
+                        <option value="">Todos los géneros</option>
+                        <option value="Acción">Acción</option>
+                        <option value="Comedia">Comedia</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Terror">Terror</option>
+                        <option value="Ciencia Ficción">Ciencia Ficción</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Aventura">Aventura</option>
+                        <option value="Suspenso">Suspenso</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filtroCalificacion">Calificación mínima:</label>
+                    <select id="filtroCalificacion">
+                        <option value="">Todas las calificaciones</option>
+                        <option value="9">9+ ⭐⭐⭐</option>
+                        <option value="8">8+ ⭐⭐</option>
+                        <option value="7">7+ ⭐</option>
+                        <option value="5">5+</option>
+                    </select>
+                </div>
+
+                <button id="limpiarFiltros" class="btn btn-secondary">Limpiar Filtros</button>
+            </div>
+
+            <div class="info-section">
+                <p id="contadorPeliculas">Total de películas: 0</p>
+                <button id="eliminarTodas" class="btn btn-danger">Eliminar Todas</button>
+            </div>
+        </section>
+
+        <!-- Movies List Section -->
+        <section class="movies-section">
+            <h2>Mi Colección de Películas</h2>
+            <div id="listaPeliculas" class="movies-grid">
+                <!-- Las películas se renderizarán aquí -->
+            </div>
+        </section>
+
+        <!-- Modal para editar -->
+        <div id="modalEditar" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Editar Película</h2>
+                <form id="formEditar">
+                    <input type="hidden" id="editarId">
+                    
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="editarTitulo" 
+                            placeholder="Título" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input 
+                                type="text" 
+                                id="editarDirector" 
+                                placeholder="Director" 
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <input 
+                                type="number" 
+                                id="editarAnio" 
+                                placeholder="Año" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <select id="editarGenero" required>
+                                <option value="Acción">Acción</option>
+                                <option value="Comedia">Comedia</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Terror">Terror</option>
+                                <option value="Ciencia Ficción">Ciencia Ficción</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Aventura">Aventura</option>
+                                <option value="Suspenso">Suspenso</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input 
+                                type="number" 
+                                id="editarCalificacion" 
+                                placeholder="Calificación" 
+                                min="1" 
+                                max="10" 
+                                step="0.1"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea 
+                            id="editarSinopsis" 
+                            placeholder="Sinopsis" 
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="modal-buttons">
+                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                        <button type="button" id="cancelarEditar" class="btn btn-secondary">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
